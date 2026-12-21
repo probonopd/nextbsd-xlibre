@@ -1,0 +1,31 @@
+Description: modesetting: keep the server's last frame on screen when it exits.
+ At a shutdown the server exited, removed its front buffer's framebuffer
+ with drmModeRmFB, and the kernel turned the output off because that
+ framebuffer was on screen: the signal dropped and the console's own
+ buffer, still holding the boot picture, came back. drmmode_free_bos()
+ now closes it with drmModeCloseFB (DRM_IOCTL_MODE_CLOSEFB), which leaves
+ it on screen until something else is shown.
+Origin: NextBSD
+diff --git a/hw/xfree86/drivers/video/modesetting/drmmode_display.c b/hw/xfree86/drivers/video/modesetting/drmmode_display.c
+--- a/hw/xfree86/drivers/video/modesetting/drmmode_display.c
++++ b/hw/xfree86/drivers/video/modesetting/drmmode_display.c
+@@ -5204,7 +5204,18 @@ drmmode_free_bos(ScrnInfoPtr pScrn, drmmode_ptr drmmode)
+     int i;
+ 
+     if (drmmode->fb_id) {
+-        drmModeRmFB(drmmode->fd, drmmode->fb_id);
++        /*
++         * NextBSD: close the front buffer's framebuffer, do not remove it.
++         * Removing a framebuffer that is on screen turns its outputs off,
++         * so the screen lost its signal and then showed whatever the
++         * console had, the boot picture, when the server exited at a
++         * shutdown. A closed one stays on screen, holding the server's
++         * last frame, until the console or the next server replaces it.
++         */
++        if (drmModeCloseFB(drmmode->fd, drmmode->fb_id) != 0)
++            xf86DrvMsg(pScrn->scrnIndex, X_ERROR,
++                       "drmModeCloseFB(%u) failed: %s\n",
++                       drmmode->fb_id, strerror(errno));
+         drmmode->fb_id = 0;
+     }
+ 

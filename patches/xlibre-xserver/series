@@ -56,3 +56,7 @@
 #   0010  the pointer starts 48 px from the top left, not at the screen
 #         center, so it does not sit on the boot picture.
 0010-dix-pointer-starts-at-48-48-not-the-screen-center.patch
+#   0011  modesetting closes its front buffer's framebuffer at exit instead
+#         of removing it, so the server's last frame stays on screen through
+#         a shutdown instead of a dropped signal and the boot picture.
+0011-modesetting-keep-the-last-frame-on-screen-at-exit.patch
