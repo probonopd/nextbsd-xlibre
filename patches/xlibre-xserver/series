@@ -53,6 +53,6 @@
 #         the CPU), so a Pi 4 shows no black frame between the boot splash
 #         and the greeter.
 0009-modesetting-keep-the-console-picture-without-glamor.patch
-#   0010  the pointer starts 64 px from the top left, not at the screen
+#   0010  the pointer starts 48 px from the top left, not at the screen
 #         center, so it does not sit on the boot picture.
-0010-dix-pointer-starts-at-64-64-not-the-screen-center.patch
+0010-dix-pointer-starts-at-48-48-not-the-screen-center.patch
