@@ -58,3 +58,8 @@
 #         screen with CONS_DISPLAYSERVER on /dev/consolectl, so scfb on a
 #         plain framebuffer starts again (nextbsd/nextbsd#1076).
 0010-bsd_init-take-the-screen-without-DRM.patch
+#   0011  glamor: gradients in software when the fragment shader has 16 bit
+#         floats only (Mali-400 with lima), from the reported precision, not
+#         from the name of the GPU. Needs a Mesa that reports the precision
+#         (nextbsd-mesa patch 0013).
+0011-glamor-software-gradients-without-32-bit-fragment-floats.patch
